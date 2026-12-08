@@ -232,11 +232,16 @@ async function loadPlaylists() {
   }
 
   playlists.forEach(p => {
-    const option = document.createElement("option");
-    option.value = p.id;
-    option.textContent = p.name + " (" + p.tracks.total + ")";
-    playlistSelect.appendChild(option);
-  });
+  const option = document.createElement("option");
+
+  option.value = p.id;
+
+  const trackCount = p.items?.total ?? p.tracks?.total ?? "?";
+
+  option.textContent = p.name + " (" + trackCount + ")";
+
+  playlistSelect.appendChild(option);
+});
 
   status.textContent =
     playlists.length + " playlists loaded. Choose one to import.";
